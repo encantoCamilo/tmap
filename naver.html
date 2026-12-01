@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>네이버 지도 연결 중...</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 60px;">
+  <p id="msg">네이버 지도 앱으로 이동 중입니다...</p>
+  <a id="btn" href="#" style="display:inline-block; margin-top:20px; padding:14px 24px; background:#03C75A; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold;">네이버 지도 앱 직접 열기</a>
+  <script>
+    const q = new URLSearchParams(window.location.search).get('q');
+    if (q) {
+      const encoded = encodeURIComponent(q);
+      const appUrl = 'nmap://search?query=' + encoded + '&appname=com.microsoft.teams';
+      const webUrl = 'https://map.naver.com/v5/search/' + encoded;
+      document.getElementById('btn').href = appUrl;
+      window.location.href = appUrl;
+      setTimeout(() => { window.location.href = webUrl; }, 1500);
+    }
+  </script>
+</body>
+</html>
