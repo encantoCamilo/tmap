@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMAP 연결 중...</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 60px;">
+  <p id="msg">티맵(TMAP) 앱으로 이동 중입니다...</p>
+  <a id="btn" href="#" style="display:inline-block; margin-top:20px; padding:14px 24px; background:#0064FF; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold;">티맵 앱 직접 열기</a>
+  <script>
+    const q = new URLSearchParams(window.location.search).get('q');
+    if (q) {
+      const tmapUrl = 'tmap://search?name=' + encodeURIComponent(q);
+      document.getElementById('btn').href = tmapUrl;
+      window.location.href = tmapUrl;
+    } else {
+      document.getElementById('msg').innerText = '검색할 주소가 전달되지 않았습니다.';
+    }
+  </script>
+</body>
+</html>
